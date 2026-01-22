@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Edukasi Rifki &amp; Sinta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+    
+    .title-font {
+      font-family: 'Fredoka One', cursive;
+    }
+    
+    /* Animated Background Patterns */
+    .bg-math {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+    }
+    
+    .bg-math::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+      background-size: 40px 40px;
+      animation: gridMove 20s linear infinite;
+    }
+    
+    .bg-ipa {
+      background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+    }
+    
+    .bg-ips {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+    }
+    
+    .bg-menu {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    
+    @keyframes gridMove {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(40px, 40px); }
+    }
+    
+    /* Floating Elements */
+    .float-element {
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    .float-element:nth-child(2) { animation-delay: 0.5s; }
+    .float-element:nth-child(3) { animation-delay: 1s; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(5deg); }
+    }
+    
+    /* Character Animations */
+    .character-bounce {
+      animation: characterBounce 0.6s ease;
+    }
+    
+    @keyframes characterBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    
+    .character-happy {
+      animation: happy 0.5s ease;
+    }
+    
+    @keyframes happy {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-10px) rotate(-5deg); }
+      75% { transform: translateY(-10px) rotate(5deg); }
+    }
+    
+    .character-sad {
+      animation: sad 0.5s ease;
+    }
+    
+    @keyframes sad {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    
+    /* Card Animations */
+    .card-flip {
+      animation: flipIn 0.5s ease;
+    }
+    
+    @keyframes flipIn {
+      0% { transform: rotateY(-90deg); opacity: 0; }
+      100% { transform: rotateY(0deg); opacity: 1; }
+    }
+    
+    .card-correct {
+      animation: correctPulse 0.6s ease;
+    }
+    
+    @keyframes correctPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    
+    .card-wrong {
+      animation: wrongShake 0.5s ease;
+    }
+    
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-10px); }
+      40%, 80% { transform: translateX(10px); }
+    }
+    
+    /* Progress Bar Animation */
+    .progress-fill {
+      transition: width 0.5s ease;
+    }
+    
+    /* Achievement Popup */
+    .achievement-popup {
+      animation: achievementSlide 0.5s ease, achievementGlow 1s ease infinite;
+    }
+    
+    @keyframes achievementSlide {
+      0% { transform: translateY(-100px) scale(0.5); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    
+    @keyframes achievementGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+      50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.8); }
+    }
+    
+    /* Level Unlock Animation */
+    .level-unlock {
+      animation: unlockBurst 0.8s ease;
+    }
+    
+    @keyframes unlockBurst {
+      0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+      50% { transform: scale(1.3) rotate(10deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    
+    /* Bubble Animation for Dialog */
+    .dialog-bubble {
+      animation: bubbleIn 0.4s ease;
+    }
+    
+    @keyframes bubbleIn {
+      0% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    /* Sparkle Effect */
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffd700;
+      border-radius: 50%;
+      animation: sparkle 1s ease infinite;
+    }
+    
+    @keyframes sparkle {
+      0%, 100% { transform: scale(0); opacity: 0; }
+      50% { transform: scale(1); opacity: 1; }
+    }
+    
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    
+    @keyframes confettiFall {
+      0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100%) rotate(720deg); opacity: 0; }
+    }
+    
+    /* Button Hover Effects */
+    .btn-game {
+      transition: all 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    
+    .btn-game:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    
+    .btn-game:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+    
+    /* Stars Rating */
+    .star {
+      transition: all 0.3s ease;
+    }
+    
+    .star.active {
+      animation: starPop 0.3s ease;
+    }
+    
+    @keyframes starPop {
+      0% { transform: scale(0); }
+      50% { transform: scale(1.5); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Atom Animation for IPA */
+    .atom-orbit {
+      animation: orbit 4s linear infinite;
+    }
+    
+    @keyframes orbit {
+      from { transform: rotate(0deg) translateX(30px) rotate(0deg); }
+      to { transform: rotate(360deg) translateX(30px) rotate(-360deg); }
+    }
+    
+    /* Map Pin Animation for IPS */
+    .map-pin {
+      animation: pinDrop 0.5s ease;
+    }
+    
+    @keyframes pinDrop {
+      0% { transform: translateY(-50px); opacity: 0; }
+      60% { transform: translateY(5px); }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    
+    /* Typing Animation */
+    .typing {
+      animation: typing 2s steps(40, end);
+    }
+    
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.3);
+      border-radius: 10px;
+    }
+    
+    /* Tooltip */
+    .tooltip {
+      position: relative;
+    }
+    
+    .tooltip::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 12px;
+      background: rgba(0,0,0,0.8);
+      color: white;
+      border-radius: 8px;
+      font-size: 12px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+    
+    .tooltip:hover::after {
+      opacity: 1;
+      bottom: calc(100% + 10px);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full w-full overflow-auto">
+  <div id="app" class="min-h-full w-full relative"><!-- Loading Screen -->
+   <div id="loading-screen" class="fixed inset-0 bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center z-50">
+    <div class="text-center">
+     <div class="relative w-32 h-32 mx-auto mb-6">
+      <div class="absolute inset-0 border-4 border-white/30 rounded-full"></div>
+      <div class="absolute inset-0 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+      <div class="absolute inset-4 border-4 border-yellow-300 border-b-transparent rounded-full animate-spin" style="animation-direction: reverse; animation-duration: 0.8s;"></div>
+     </div>
+     <h2 class="title-font text-3xl text-white mb-2">Memuat Game...</h2>
+     <p class="text-white/80">Rifki &amp; Sinta sedang bersiap! 🎮</p>
+    </div>
+   </div><!-- Main Menu -->
+   <div id="main-menu" class="hidden min-h-full w-full bg-menu relative overflow-hidden"><!-- Animated Background Elements -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+     <div class="float-element absolute top-20 left-10 text-6xl opacity-50">
+      📚
+     </div>
+     <div class="float-element absolute top-40 right-20 text-5xl opacity-50">
+      🔬
+     </div>
+     <div class="float-element absolute bottom-32 left-20 text-5xl opacity-50">
+      🌍
+     </div>
+     <div class="float-element absolute bottom-20 right-10 text-6xl opacity-50">
+      📐
+     </div>
+     <div class="float-element absolute top-1/3 left-1/4 text-4xl opacity-30">
+      ⭐
+     </div>
+     <div class="float-element absolute top-1/2 right-1/3 text-4xl opacity-30">
+      🎯
+     </div>
+    </div>
+    <div class="relative z-10 p-6 max-w-4xl mx-auto"><!-- Header with Characters -->
+     <div class="text-center mb-8">
+      <div class="flex justify-center items-end gap-4 mb-4"><!-- Rifki Character -->
+       <div class="character-bounce" id="menu-rifki">
+        <svg width="120" height="150" viewbox="0 0 120 150" class="drop-shadow-lg"><!-- Body --> <ellipse cx="60" cy="130" rx="35" ry="20" fill="#4F46E5" /> <!-- Shirt --> <path d="M25 90 Q60 80 95 90 L90 130 Q60 140 30 130 Z" fill="#6366F1" /> <!-- Head --> <circle cx="60" cy="50" r="40" fill="#FBBF24" /> <!-- Hair --> <path d="M25 40 Q30 10 60 15 Q90 10 95 40 Q90 30 60 35 Q30 30 25 40" fill="#1F2937" /> <!-- Eyes --> <ellipse cx="45" cy="50" rx="8" ry="10" fill="white" /> <ellipse cx="75" cy="50" rx="8" ry="10" fill="white" /> <circle cx="47" cy="52" r="5" fill="#1F2937" /> <circle cx="77" cy="52" r="5" fill="#1F2937" /> <circle cx="49" cy="50" r="2" fill="white" /> <circle cx="79" cy="50" r="2" fill="white" /> <!-- Eyebrows --> <path d="M35 38 Q45 35 55 40" stroke="#1F2937" stroke-width="3" fill="none" /> <path d="M65 40 Q75 35 85 38" stroke="#1F2937" stroke-width="3" fill="none" /> <!-- Smile --> <path d="M45 70 Q60 85 75 70" stroke="#1F2937" stroke-width="3" fill="none" stroke-linecap="round" /> <!-- Glasses --> <rect x="32" y="42" width="22" height="18" rx="3" stroke="#1F2937" stroke-width="2" fill="none" /> <rect x="66" y="42" width="22" height="18" rx="3" stroke="#1F2937" stroke-width="2" fill="none" /> <line x1="54" y1="50" x2="66" y2="50" stroke="#1F2937" stroke-width="2" />
+        </svg>
+        <p class="title-font text-white text-lg mt-2">Rifki</p>
+       </div><!-- Title -->
+       <div class="mx-8">
+        <h1 id="game-title-display" class="title-font text-4xl md:text-6xl text-white drop-shadow-lg mb-2">Game Edukasi</h1>
+        <p id="welcome-message-display" class="text-white/90 text-lg">Belajar sambil bermain bersama Rifki &amp; Sinta! 🌟</p>
+       </div><!-- Sinta Character -->
+       <div class="character-bounce" id="menu-sinta" style="animation-delay: 0.2s;">
+        <svg width="120" height="150" viewbox="0 0 120 150" class="drop-shadow-lg"><!-- Body --> <ellipse cx="60" cy="130" rx="35" ry="20" fill="#DB2777" /> <!-- Dress --> <path d="M25 90 Q60 80 95 90 L90 130 Q60 140 30 130 Z" fill="#EC4899" /> <!-- Head --> <circle cx="60" cy="50" r="40" fill="#FBBF24" /> <!-- Hair --> <path d="M20 50 Q15 20 40 15 Q60 5 80 15 Q105 20 100 50 Q95 35 60 30 Q25 35 20 50" fill="#7C3AED" /> <!-- Pigtails --> <circle cx="15" cy="45" r="12" fill="#7C3AED" /> <circle cx="105" cy="45" r="12" fill="#7C3AED" /> <!-- Hair bands --> <circle cx="15" cy="45" r="5" fill="#F472B6" /> <circle cx="105" cy="45" r="5" fill="#F472B6" /> <!-- Eyes --> <ellipse cx="45" cy="50" rx="8" ry="10" fill="white" /> <ellipse cx="75" cy="50" rx="8" ry="10" fill="white" /> <circle cx="47" cy="52" r="5" fill="#7C3AED" /> <circle cx="77" cy="52" r="5" fill="#7C3AED" /> <circle cx="49" cy="50" r="2" fill="white" /> <circle cx="79" cy="50" r="2" fill="white" /> <!-- Eyelashes --> <path d="M35 45 L38 42 M40 44 L42 40 M45 44 L46 40" stroke="#1F2937" stroke-width="1.5" /> <path d="M75 44 L76 40 M80 44 L82 40 M85 45 L88 42" stroke="#1F2937" stroke-width="1.5" /> <!-- Blush --> <ellipse cx="30" cy="60" rx="8" ry="5" fill="#FCA5A5" opacity="0.5" /> <ellipse cx="90" cy="60" rx="8" ry="5" fill="#FCA5A5" opacity="0.5" /> <!-- Smile --> <path d="M45 70 Q60 82 75 70" stroke="#1F2937" stroke-width="3" fill="none" stroke-linecap="round" />
+        </svg>
+        <p class="title-font text-white text-lg mt-2">Sinta</p>
+       </div>
+      </div>
+     </div><!-- Player Name Input -->
+     <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-6 mb-8 max-w-md mx-auto"><label class="block text-white font-bold mb-2">Nama Pemain:</label> <input type="text" id="player-name" placeholder="Masukkan namamu..." class="w-full px-4 py-3 rounded-xl text-lg focus:outline-none focus:ring-4 focus:ring-yellow-300 transition-all">
+     </div><!-- Game Mode Selection -->
+     <div class="grid md:grid-cols-3 gap-6 mb-8"><!-- Mode Normal --> <button onclick="startGame('normal')" class="btn-game bg-gradient-to-br from-blue-500 to-blue-700 p-6 rounded-3xl text-white text-center shadow-xl">
+       <div class="text-5xl mb-4">
+        📝
+       </div><h3 class="title-font text-2xl mb-2">Mode Normal</h3><p class="text-blue-100 text-sm">Cocokkan istilah dengan definisi</p></button> <!-- Mode Cerita --> <button onclick="startGame('story')" class="btn-game bg-gradient-to-br from-purple-500 to-pink-600 p-6 rounded-3xl text-white text-center shadow-xl relative overflow-hidden">
+       <div class="absolute -top-2 -right-2 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full transform rotate-12">
+        BARU!
+       </div>
+       <div class="text-5xl mb-4">
+        📖
+       </div><h3 class="title-font text-2xl mb-2">Mode Cerita</h3><p class="text-purple-100 text-sm">Ikuti petualangan Rifki &amp; Sinta</p></button> <!-- Mode Campuran --> <button onclick="startGame('mixed')" class="btn-game bg-gradient-to-br from-orange-500 to-red-600 p-6 rounded-3xl text-white text-center shadow-xl">
+       <div class="text-5xl mb-4">
+        🎲
+       </div><h3 class="title-font text-2xl mb-2">Mode Campuran</h3><p class="text-orange-100 text-sm">Kombinasi semua mode</p></button>
+     </div><!-- Subject Selection -->
+     <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-6 mb-8">
+      <h3 class="title-font text-2xl text-white text-center mb-4">Pilih Mata Pelajaran</h3>
+      <div class="flex flex-wrap justify-center gap-4"><button onclick="selectSubject('all')" id="subj-all" class="subj-btn btn-game bg-gradient-to-r from-yellow-400 to-orange-400 px-6 py-3 rounded-xl text-white font-bold flex items-center gap-2 ring-4 ring-white"> <span class="text-2xl">🎯</span> Semua </button> <button onclick="selectSubject('math')" id="subj-math" class="subj-btn btn-game bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-3 rounded-xl text-white font-bold flex items-center gap-2"> <span class="text-2xl">📐</span> Matematika </button> <button onclick="selectSubject('ipa')" id="subj-ipa" class="subj-btn btn-game bg-gradient-to-r from-green-500 to-emerald-500 px-6 py-3 rounded-xl text-white font-bold flex items-center gap-2"> <span class="text-2xl">🔬</span> IPA </button> <button onclick="selectSubject('ips')" id="subj-ips" class="subj-btn btn-game bg-gradient-to-r from-pink-500 to-rose-500 px-6 py-3 rounded-xl text-white font-bold flex items-center gap-2"> <span class="text-2xl">🌍</span> IPS </button>
+      </div>
+     </div><!-- Stats Preview -->
+     <div class="grid md:grid-cols-2 gap-6">
+      <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-6">
+       <h3 class="title-font text-xl text-white mb-4 flex items-center gap-2"><span class="text-2xl">🏆</span> Pencapaian Terbaru</h3>
+       <div id="achievements-list" class="space-y-2 text-white/80">
+        <p>Belum ada pencapaian</p>
+       </div>
+      </div>
+      <div class="bg-white/20 backdrop-blur-sm rounded-3xl p-6">
+       <h3 class="title-font text-xl text-white mb-4 flex items-center gap-2"><span class="text-2xl">📊</span> Statistik</h3>
+       <div id="stats-preview" class="text-white/80">
+        <p>Mulai bermain untuk melihat statistikmu!</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Game Screen -->
+   <div id="game-screen" class="hidden min-h-full w-full relative overflow-hidden transition-all duration-500"><!-- Dynamic Background (changes based on subject) -->
+    <div id="game-bg" class="absolute inset-0 bg-math">
+     <div id="bg-pattern" class="absolute inset-0"></div>
+    </div><!-- Floating Subject Icons -->
+    <div id="floating-icons" class="absolute inset-0 pointer-events-none overflow-hidden"><!-- Populated by JS based on subject -->
+    </div>
+    <div class="relative z-10 p-4 md:p-6 max-w-5xl mx-auto"><!-- Top Bar -->
+     <div class="flex items-center justify-between mb-6"><button onclick="backToMenu()" class="btn-game bg-white/20 backdrop-blur-sm px-4 py-2 rounded-xl text-white font-bold flex items-center gap-2 hover:bg-white/30"> <span>←</span> Menu </button>
+      <div class="flex items-center gap-4"><!-- Score -->
+       <div class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-xl text-white flex items-center gap-2"><span class="text-xl">⭐</span> <span id="current-score" class="font-bold text-xl">0</span>
+       </div><!-- Hints --> <button onclick="useHint()" id="hint-btn" class="btn-game bg-yellow-400 px-4 py-2 rounded-xl text-yellow-900 font-bold flex items-center gap-2 tooltip" data-tooltip="Gunakan petunjuk"> <span class="text-xl">💡</span> <span id="hints-left">3</span> </button>
+      </div>
+     </div><!-- Progress Bar -->
+     <div class="bg-white/20 backdrop-blur-sm rounded-full h-6 mb-6 overflow-hidden">
+      <div id="progress-bar" class="progress-fill h-full bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 rounded-full flex items-center justify-end pr-2" style="width: 0%"><span id="progress-text" class="text-xs font-bold text-white drop-shadow">0/10</span>
+      </div>
+     </div><!-- Question Card -->
+     <div id="question-card" class="bg-white/95 backdrop-blur-sm rounded-3xl p-6 mb-6 shadow-2xl"><!-- Story Mode Characters -->
+      <div id="story-section" class="hidden mb-6">
+       <div class="flex items-start gap-4"><!-- Character Avatar -->
+        <div id="story-character" class="flex-shrink-0"><!-- Populated by JS -->
+        </div><!-- Dialog Bubble -->
+        <div id="story-dialog" class="dialog-bubble flex-1 bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-4 relative">
+         <div class="absolute left-0 top-6 -ml-2 w-4 h-4 bg-blue-50 transform rotate-45"></div>
+         <p id="story-text" class="text-gray-700 text-lg leading-relaxed"></p>
+        </div>
+       </div>
+      </div><!-- Question Content -->
+      <div class="text-center mb-6">
+       <div id="question-type-badge" class="inline-block px-4 py-1 rounded-full text-sm font-bold mb-4 bg-indigo-100 text-indigo-700">
+        Matematika
+       </div>
+       <h2 id="question-text" class="title-font text-2xl md:text-3xl text-gray-800">Pertanyaan akan muncul di sini</h2>
+      </div><!-- Answer Options -->
+      <div id="answers-grid" class="grid grid-cols-2 gap-4"><!-- Populated by JS -->
+      </div>
+     </div><!-- Character Reactions -->
+     <div id="reaction-section" class="hidden">
+      <div class="flex justify-center items-center gap-6">
+       <div id="rifki-reaction" class="text-center"><!-- Rifki SVG with reactions -->
+       </div>
+       <div id="reaction-message" class="bg-white rounded-2xl px-6 py-4 shadow-lg">
+        <p id="reaction-text" class="text-lg font-bold text-gray-800"></p>
+       </div>
+       <div id="sinta-reaction" class="text-center"><!-- Sinta SVG with reactions -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Result Screen -->
+   <div id="result-screen" class="hidden min-h-full w-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 relative overflow-hidden">
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none z-50"></div>
+    <div class="relative z-10 p-6 max-w-2xl mx-auto flex flex-col items-center justify-center min-h-full"><!-- Characters Celebrating -->
+     <div class="flex justify-center items-end gap-8 mb-8">
+      <div id="result-rifki" class="character-happy"><!-- Happy Rifki -->
+      </div>
+      <div id="result-sinta" class="character-happy" style="animation-delay: 0.2s;"><!-- Happy Sinta -->
+      </div>
+     </div><!-- Result Card -->
+     <div class="bg-white rounded-3xl p-8 shadow-2xl text-center w-full max-w-md">
+      <h2 id="result-title" class="title-font text-4xl text-gray-800 mb-4">Hebat! 🎉</h2><!-- Stars Rating -->
+      <div id="stars-container" class="flex justify-center gap-2 mb-6"><!-- Stars populated by JS -->
+      </div><!-- Score Display -->
+      <div class="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-2xl p-6 mb-6">
+       <p class="text-gray-600 mb-2">Skor Akhir</p>
+       <p id="final-score" class="title-font text-6xl text-orange-500">0</p>
+      </div><!-- Stats Breakdown -->
+      <div class="grid grid-cols-3 gap-4 mb-6 text-center">
+       <div class="bg-indigo-50 rounded-xl p-3">
+        <p class="text-2xl font-bold text-indigo-600" id="stat-correct">0</p>
+        <p class="text-xs text-gray-500">Benar</p>
+       </div>
+       <div class="bg-red-50 rounded-xl p-3">
+        <p class="text-2xl font-bold text-red-500" id="stat-wrong">0</p>
+        <p class="text-xs text-gray-500">Salah</p>
+       </div>
+       <div class="bg-green-50 rounded-xl p-3">
+        <p class="text-2xl font-bold text-green-600" id="stat-accuracy">0%</p>
+        <p class="text-xs text-gray-500">Akurasi</p>
+       </div>
+      </div><!-- Subject Stats -->
+      <div class="space-y-2 mb-6">
+       <div class="flex items-center justify-between bg-indigo-50 rounded-lg px-4 py-2"><span class="flex items-center gap-2"><span>📐</span> Matematika</span> <span id="stat-math" class="font-bold">0/0</span>
+       </div>
+       <div class="flex items-center justify-between bg-green-50 rounded-lg px-4 py-2"><span class="flex items-center gap-2"><span>🔬</span> IPA</span> <span id="stat-ipa" class="font-bold">0/0</span>
+       </div>
+       <div class="flex items-center justify-between bg-pink-50 rounded-lg px-4 py-2"><span class="flex items-center gap-2"><span>🌍</span> IPS</span> <span id="stat-ips" class="font-bold">0/0</span>
+       </div>
+      </div><!-- Achievement Unlocked -->
+      <div id="new-achievement" class="hidden achievement-popup bg-gradient-to-r from-yellow-400 to-orange-400 rounded-2xl p-4 mb-6">
+       <p class="text-yellow-900 font-bold">🏆 Pencapaian Baru!</p>
+       <p id="achievement-name" class="text-white font-bold text-lg"></p>
+      </div><!-- Action Buttons -->
+      <div class="flex gap-4"><button onclick="playAgain()" class="btn-game flex-1 bg-gradient-to-r from-green-500 to-emerald-500 px-6 py-3 rounded-xl text-white font-bold"> Main Lagi 🔄 </button> <button onclick="backToMenu()" class="btn-game flex-1 bg-gradient-to-r from-blue-500 to-indigo-500 px-6 py-3 rounded-xl text-white font-bold"> Menu 🏠 </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Achievement Popup (floating) -->
+   <div id="achievement-popup" class="hidden fixed top-4 left-1/2 transform -translate-x-1/2 z-50 achievement-popup">
+    <div class="bg-gradient-to-r from-yellow-400 via-orange-400 to-red-400 rounded-2xl p-4 shadow-2xl flex items-center gap-4">
+     <div class="text-4xl">
+      🏆
+     </div>
+     <div>
+      <p class="text-white/80 text-sm">Pencapaian Baru!</p>
+      <p id="popup-achievement-name" class="text-white font-bold text-lg"></p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    // ==================== CONFIG & STATE ====================
+    const defaultConfig = {
+      game_title: "Game Edukasi",
+      welcome_message: "Belajar sambil bermain bersama Rifki & Sinta! 🌟",
+      primary_color: "#4F46E5",
+      secondary_color: "#EC4899",
+      background_color: "#4facfe",
+      text_color: "#1F2937",
+      accent_color: "#FBBF24"
+    };
+
+    let config = { ...defaultConfig };
+    let playerData = [];
+    let currentPlayer = null;
+
+    // Game State
+    let gameState = {
+      mode: 'normal',
+      subject: 'all',
+      currentQuestion: 0,
+      totalQuestions: 10,
+      score: 0,
+      correct: 0,
+      wrong: 0,
+      hintsLeft: 3,
+      mathCorrect: 0,
+      mathTotal: 0,
+      ipaCorrect: 0,
+      ipaTotal: 0,
+      ipsCorrect: 0,
+      ipsTotal: 0,
+      questions: [],
+      answered: false
+    };
+
+    // ==================== QUESTION BANK ====================
+    const questionBank = {
+      math: {
+        normal: [
+          { term: "Segitiga", definition: "Bangun datar dengan tiga sisi", options: ["Segitiga", "Persegi", "Lingkaran", "Trapesium"] },
+          { term: "Kuadrat", definition: "Hasil perkalian bilangan dengan dirinya sendiri", options: ["Kuadrat", "Akar", "Pangkat", "Faktor"] },
+          { term: "Teorema Pythagoras", definition: "a² + b² = c² pada segitiga siku-siku", options: ["Teorema Pythagoras", "Rumus Luas", "Keliling Lingkaran", "Hukum Newton"] },
+          { term: "Logaritma", definition: "Kebalikan dari operasi eksponen", options: ["Logaritma", "Integral", "Diferensial", "Trigonometri"] },
+          { term: "Matriks", definition: "Susunan bilangan dalam baris dan kolom", options: ["Matriks", "Vektor", "Skalar", "Tensor"] },
+          { term: "Fungsi Linear", definition: "Fungsi dengan grafik berupa garis lurus", options: ["Fungsi Linear", "Fungsi Kuadrat", "Fungsi Eksponen", "Fungsi Trigonometri"] },
+          { term: "Integral", definition: "Operasi matematika kebalikan dari turunan", options: ["Integral", "Diferensial", "Limit", "Deret"] },
+          { term: "Sudut Siku-siku", definition: "Sudut yang besarnya 90 derajat", options: ["Sudut Siku-siku", "Sudut Lancip", "Sudut Tumpul", "Sudut Refleks"] },
+          { term: "Bilangan Prima", definition: "Bilangan yang hanya habis dibagi 1 dan dirinya sendiri", options: ["Bilangan Prima", "Bilangan Komposit", "Bilangan Bulat", "Bilangan Rasional"] },
+          { term: "Persamaan Kuadrat", definition: "Persamaan dengan pangkat tertinggi variabel adalah 2", options: ["Persamaan Kuadrat", "Persamaan Linear", "Persamaan Eksponen", "Pertidaksamaan"] }
+        ],
+        story: [
+          { 
+            character: "rifki",
+            story: "Rifki menggambar bangun datar dengan tiga sisi di papan tulis.",
+            followUp: "Sinta berkata, 'Itu pasti bangun yang kita pelajari kemarin!'",
+            question: "Bangun apa yang digambar Rifki?",
+            answer: "Segitiga",
+            options: ["Segitiga", "Persegi", "Pentagon", "Lingkaran"]
+          },
+          {
+            character: "sinta",
+            story: "Sinta sedang menghitung 5 × 5 menggunakan kalkulator.",
+            followUp: "Rifki bilang, 'Itu sama dengan lima pangkat dua!'",
+            question: "Operasi apa yang dilakukan Sinta?",
+            answer: "Kuadrat",
+            options: ["Kuadrat", "Akar Kuadrat", "Pembagian", "Pengurangan"]
+          },
+          {
+            character: "both",
+            story: "Rifki dan Sinta mengukur segitiga siku-siku. Sisi-sisinya adalah 3 cm, 4 cm, dan 5 cm.",
+            followUp: "Mereka ingin membuktikan bahwa 3² + 4² = 5²",
+            question: "Teorema apa yang mereka gunakan?",
+            answer: "Teorema Pythagoras",
+            options: ["Teorema Pythagoras", "Teorema Thales", "Rumus Heron", "Rumus ABC"]
+          },
+          {
+            character: "rifki",
+            story: "Rifki menulis angka 2, 3, 5, 7, 11 di buku catatannya.",
+            followUp: "Sinta bertanya, 'Apa keistimewaan angka-angka itu?'",
+            question: "Angka-angka tersebut adalah jenis bilangan apa?",
+            answer: "Bilangan Prima",
+            options: ["Bilangan Prima", "Bilangan Genap", "Bilangan Ganjil", "Bilangan Bulat"]
+          },
+          {
+            character: "sinta",
+            story: "Sinta menggambar grafik y = 2x + 1 di kertas millimeter.",
+            followUp: "Rifki berkata, 'Grafiknya berbentuk garis lurus!'",
+            question: "Fungsi jenis apa yang digambar Sinta?",
+            answer: "Fungsi Linear",
+            options: ["Fungsi Linear", "Fungsi Kuadrat", "Fungsi Eksponen", "Fungsi Logaritma"]
+          }
+        ]
+      },
+      ipa: {
+        normal: [
+          { term: "Inti Sel", definition: "Bagian sel yang mengatur kegiatan sel", options: ["Inti Sel", "Sitoplasma", "Membran Sel", "Ribosom"] },
+          { term: "Fotosintesis", definition: "Proses pembuatan makanan oleh tumbuhan hijau", options: ["Fotosintesis", "Respirasi", "Fermentasi", "Osmosis"] },
+          { term: "Atom", definition: "Partikel terkecil dari suatu unsur", options: ["Atom", "Molekul", "Ion", "Elektron"] },
+          { term: "Gaya Gravitasi", definition: "Gaya tarik-menarik antara dua benda bermassa", options: ["Gaya Gravitasi", "Gaya Listrik", "Gaya Magnet", "Gaya Gesek"] },
+          { term: "Mitosis", definition: "Pembelahan sel yang menghasilkan dua sel identik", options: ["Mitosis", "Meiosis", "Amitosis", "Sitokinesis"] },
+          { term: "Elektron", definition: "Partikel subatomik bermuatan negatif", options: ["Elektron", "Proton", "Neutron", "Foton"] },
+          { term: "Ekosistem", definition: "Hubungan timbal balik antara makhluk hidup dengan lingkungannya", options: ["Ekosistem", "Habitat", "Populasi", "Komunitas"] },
+          { term: "Klorofil", definition: "Zat hijau daun yang berperan dalam fotosintesis", options: ["Klorofil", "Karotenoid", "Antosianin", "Xantofil"] },
+          { term: "DNA", definition: "Materi genetik yang menyimpan informasi keturunan", options: ["DNA", "RNA", "Protein", "Enzim"] },
+          { term: "Katalis", definition: "Zat yang mempercepat reaksi kimia tanpa ikut bereaksi", options: ["Katalis", "Reaktan", "Produk", "Inhibitor"] }
+        ],
+        story: [
+          {
+            character: "sinta",
+            story: "Sinta mengamati sel tumbuhan dengan mikroskop di laboratorium.",
+            followUp: "Rifki bertanya, 'Bagian mana yang mengatur kegiatan sel?'",
+            question: "Bagian sel apa yang dimaksud Rifki?",
+            answer: "Inti Sel",
+            options: ["Inti Sel", "Dinding Sel", "Vakuola", "Kloroplas"]
+          },
+          {
+            character: "rifki",
+            story: "Rifki melihat daun hijau bersinar di bawah sinar matahari.",
+            followUp: "Sinta menjelaskan bahwa daun sedang membuat makanannya sendiri.",
+            question: "Proses apa yang sedang terjadi?",
+            answer: "Fotosintesis",
+            options: ["Fotosintesis", "Respirasi", "Transpirasi", "Gutasi"]
+          },
+          {
+            character: "both",
+            story: "Rifki dan Sinta belajar tentang partikel penyusun materi.",
+            followUp: "Guru bertanya tentang partikel terkecil dari suatu unsur.",
+            question: "Partikel apa yang dimaksud?",
+            answer: "Atom",
+            options: ["Atom", "Molekul", "Senyawa", "Campuran"]
+          },
+          {
+            character: "sinta",
+            story: "Sinta menjatuhkan bola dari ketinggian 2 meter.",
+            followUp: "Rifki berkata, 'Ada gaya yang menarik bola ke bawah!'",
+            question: "Gaya apa yang menarik bola?",
+            answer: "Gaya Gravitasi",
+            options: ["Gaya Gravitasi", "Gaya Dorong", "Gaya Magnet", "Gaya Pegas"]
+          },
+          {
+            character: "rifki",
+            story: "Rifki mengamati pembelahan sel di bawah mikroskop.",
+            followUp: "Sinta bilang, 'Sel induk membelah menjadi dua sel yang sama!'",
+            question: "Jenis pembelahan sel apa ini?",
+            answer: "Mitosis",
+            options: ["Mitosis", "Meiosis", "Fragmentasi", "Regenerasi"]
+          }
+        ]
+      },
+      ips: {
+        normal: [
+          { term: "Garis Khatulistiwa", definition: "Garis khayal yang membagi bumi menjadi belahan utara dan selatan", options: ["Garis Khatulistiwa", "Garis Bujur", "Garis Lintang", "Meridian"] },
+          { term: "Inflasi", definition: "Kenaikan harga barang secara umum dan terus menerus", options: ["Inflasi", "Deflasi", "Depresi", "Resesi"] },
+          { term: "Demokrasi", definition: "Sistem pemerintahan dari rakyat, oleh rakyat, untuk rakyat", options: ["Demokrasi", "Monarki", "Oligarki", "Tirani"] },
+          { term: "Globalisasi", definition: "Proses integrasi internasional dalam berbagai bidang", options: ["Globalisasi", "Nasionalisme", "Lokalisme", "Regionalisasi"] },
+          { term: "Urbanisasi", definition: "Perpindahan penduduk dari desa ke kota", options: ["Urbanisasi", "Transmigrasi", "Emigrasi", "Imigrasi"] },
+          { term: "GDP", definition: "Nilai total barang dan jasa yang diproduksi suatu negara", options: ["GDP", "GNP", "Inflasi", "Deflasi"] },
+          { term: "Revolusi Industri", definition: "Perubahan besar dalam cara produksi barang menggunakan mesin", options: ["Revolusi Industri", "Revolusi Hijau", "Revolusi Digital", "Revolusi Agraria"] },
+          { term: "Pluralisme", definition: "Keberagaman dalam masyarakat yang hidup berdampingan", options: ["Pluralisme", "Monokultur", "Asimilasi", "Akulturasi"] },
+          { term: "Geopolitik", definition: "Kajian tentang pengaruh geografi terhadap politik negara", options: ["Geopolitik", "Geoekonomi", "Geostrategi", "Geodemografi"] },
+          { term: "ASEAN", definition: "Organisasi kerja sama negara-negara Asia Tenggara", options: ["ASEAN", "APEC", "NATO", "EU"] }
+        ],
+        story: [
+          {
+            character: "both",
+            story: "Rifki dan Sinta melihat peta dunia di perpustakaan.",
+            followUp: "Sinta menunjuk garis horizontal di tengah peta. 'Ini membagi bumi jadi dua bagian!'",
+            question: "Garis apa yang ditunjuk Sinta?",
+            answer: "Garis Khatulistiwa",
+            options: ["Garis Khatulistiwa", "Garis Greenwich", "Garis Batas", "Garis Pantai"]
+          },
+          {
+            character: "rifki",
+            story: "Rifki membaca berita: 'Harga sembako naik 10% bulan ini.'",
+            followUp: "Sinta berkata, 'Ini fenomena ekonomi yang sering terjadi.'",
+            question: "Fenomena ekonomi apa yang dimaksud?",
+            answer: "Inflasi",
+            options: ["Inflasi", "Deflasi", "Stagflasi", "Devaluasi"]
+          },
+          {
+            character: "sinta",
+            story: "Sinta belajar tentang sistem pemerintahan Indonesia.",
+            followUp: "Rifki bilang, 'Indonesia menganut sistem dari rakyat, oleh rakyat, untuk rakyat!'",
+            question: "Sistem pemerintahan apa yang dianut Indonesia?",
+            answer: "Demokrasi",
+            options: ["Demokrasi", "Monarki", "Komunis", "Feodal"]
+          },
+          {
+            character: "both",
+            story: "Rifki dan Sinta membahas perpindahan penduduk.",
+            followUp: "Banyak orang pindah dari desa ke kota untuk mencari pekerjaan.",
+            question: "Fenomena perpindahan ini disebut?",
+            answer: "Urbanisasi",
+            options: ["Urbanisasi", "Transmigrasi", "Migrasi", "Emigrasi"]
+          },
+          {
+            character: "sinta",
+            story: "Sinta membaca tentang kerja sama negara-negara Asia Tenggara.",
+            followUp: "Rifki bertanya, 'Apa nama organisasinya?'",
+            question: "Organisasi apa yang dimaksud?",
+            answer: "ASEAN",
+            options: ["ASEAN", "PBB", "WTO", "IMF"]
+          }
+        ]
+      }
+    };
+
+    // ==================== CHARACTERS SVG ====================
+    const characters = {
+      rifki: {
+        normal: `<svg width="80" height="100" viewBox="0 0 120 150" class="drop-shadow-lg">
+          <ellipse cx="60" cy="130" rx="35" ry="20" fill="#4F46E5"/>
+          <path d="M25 90 Q60 80 95 90 L90 130 Q60 140 30 130 Z" fill="#6366F1"/>
+          <circle cx="60" cy="50" r="40" fill="#FBBF24"/>
+          <path d="M25 40 Q30 10 60 15 Q90 10 95 40 Q90 30 60 35 Q30 30 25 40" fill="#1F2937"/>
+          <ellipse cx="45" cy="50" rx="8" ry="10" fill="white"/>
+          <ellipse cx="75" cy="50" rx="8" ry="10" fill="white"/>
+          <circle cx="47" cy="52" r="5" fill="#1F2937"/>
+          <circle cx="77" cy="52" r="5" fill="#1F2937"/>
+          <circle cx="49" cy="50" r="2" fill="white"/>
+          <circle cx="79" cy="50" r="2" fill="white"/>
+          <path d="M35 38 Q45 35 55 40" stroke="#1F2937" stroke-width="3" fill="none"/>
+          <path d="M65 40 Q75 35 85 38" stroke="#1F2937" stroke-width="3" fill="none"/>
+          <path d="M45 70 Q60 80 75 70" stroke="#1F2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="32" y="42" width="22" height="18" rx="3" stroke="#1F2937" stroke-width="2" fill="none"/>
+          <rect x="66" y="42" width="22" height="18" rx="3" stroke="#1F2937" stroke-width="2" fill="none"/>
+          <line x1="54" y1="50" x2="66" y2="50" stroke="#1F2937" stroke-width="2"/>
+        </svg>`,
+        happy: `<svg width="80" height="100" viewBox="0 0 120 150" class="drop-shadow-lg character-happy">
+          <ellipse cx="60" cy="130" rx="35" ry="20" fill="#4F46E5"/>
+          <path d="M25 90 Q60 80 95 90 L90 130 Q60 140 30 130 Z" fill="#6366F1"/>
+          <circle cx="60" cy="50" r="40" fill="#FBBF24"/>
+          <path d="M25 40 Q30 10 60 15 Q90 10 95 40 Q90 30 60 35 Q30 30 25 40" fill="#1F2937"/>
+          <ellipse cx="45" cy="48" rx="8" ry="6" fill="#1F2937"/>
+          <ellipse cx="75" cy="48" rx="8" ry="6" fill="#1F2937"/>
+          <path d="M35 38 Q45 32 55 38" stroke="#1F2937" stroke-width="3" fill="none"/>
+          <path d="M65 38 Q75 32 85 38" stroke="#1F2937" stroke-width="3" fill="none"/>
+          <path d="M40 68 Q60 88 80 68" stroke="#1F2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <rect x="32" y="42" width="22" height="18" rx="3" stroke="#1F2937" stroke-width="2" fill="none"/>
+          <rect x="66" y="42" width="22" height="18" rx="3" stroke="#1F2937" stroke-width="2" fill="none"/>
+          <line x1="54" y1="50" x2="66" y2="50" stroke="#1F2937" stroke-width="2"/>
+          <text x="95" y="25" font-size="24">🎉</text>
+        </svg>`,
+        sad: `<svg width="80" height="100" viewBox="0 0 120 150" class="drop-shadow-lg character-sad">
+          <ellipse cx="60" cy="130" rx="35" ry="20" fill="#4F46E5"/>
+          <path d="M25 90 Q60 80 95 90 L90 130 Q60 140 30 130 Z" fill="#6366F1"/>
+          <circle cx="60" cy="50" r="40" fill="#FBBF24"/>
+          <path d="M25 40 Q30 10 60 15 Q90 10 95 40 Q90 30 60 35 Q30 30 25 40" fill="#1F2937"/>
+          <ellipse cx="45" cy="50" rx="8" ry="10" fill="white"/>
+          <ellipse cx="75" cy="50" rx="8" ry="10" fill="white"/>
+          <circle cx="47" cy="54" r="5" fill="#1F2937"/>
+          <circle cx="77" cy="54" r="5" fill="#1F2937"/>
+          <path d="M35 42 Q45 38 55 44" stroke="#1F2937" stroke-width="3" fill="none"/>
+          <path d="M65 44 Q75 38 85 42" stroke="#1F2937" stroke-width="3" fill="none"/>
+          <path d="M45 78 Q60 65 75 78" stroke="#1F2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <rect x="32" y="42" width="22" height="18" rx="3" stroke="#1F2937" stroke-width="2" fill="none"/>
+          <rect x="66" y="42" width="22" height="18" rx="3" stroke="#1F2937" stroke-width="2" fill="none"/>
+          <line x1="54" y1="50" x2="66" y2="50" stroke="#1F2937" stroke-width="2"/>
+          <text x="95" y="25" font-size="24">😅</text>
+        </svg>`
+      },
+      sinta: {
+        normal: `<svg width="80" height="100" viewBox="0 0 120 150" class="drop-shadow-lg">
+          <ellipse cx="60" cy="130" rx="35" ry="20" fill="#DB2777"/>
+          <path d="M25 90 Q60 80 95 90 L90 130 Q60 140 30 130 Z" fill="#EC4899"/>
+          <circle cx="60" cy="50" r="40" fill="#FBBF24"/>
+          <path d="M20 50 Q15 20 40 15 Q60 5 80 15 Q105 20 100 50 Q95 35 60 30 Q25 35 20 50" fill="#7C3AED"/>
+          <circle cx="15" cy="45" r="12" fill="#7C3AED"/>
+          <circle cx="105" cy="45" r="12" fill="#7C3AED"/>
+          <circle cx="15" cy="45" r="5" fill="#F472B6"/>
+          <circle cx="105" cy="45" r="5" fill="#F472B6"/>
+          <ellipse cx="45" cy="50" rx="8" ry="10" fill="white"/>
+          <ellipse cx="75" cy="50" rx="8" ry="10" fill="white"/>
+          <circle cx="47" cy="52" r="5" fill="#7C3AED"/>
+          <circle cx="77" cy="52" r="5" fill="#7C3AED"/>
+          <circle cx="49" cy="50" r="2" fill="white"/>
+          <circle cx="79" cy="50" r="2" fill="white"/>
+          <ellipse cx="30" cy="60" rx="8" ry="5" fill="#FCA5A5" opacity="0.5"/>
+          <ellipse cx="90" cy="60" rx="8" ry="5" fill="#FCA5A5" opacity="0.5"/>
+          <path d="M45 70 Q60 82 75 70" stroke="#1F2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>`,
+        happy: `<svg width="80" height="100" viewBox="0 0 120 150" class="drop-shadow-lg character-happy">
+          <ellipse cx="60" cy="130" rx="35" ry="20" fill="#DB2777"/>
+          <path d="M25 90 Q60 80 95 90 L90 130 Q60 140 30 130 Z" fill="#EC4899"/>
+          <circle cx="60" cy="50" r="40" fill="#FBBF24"/>
+          <path d="M20 50 Q15 20 40 15 Q60 5 80 15 Q105 20 100 50 Q95 35 60 30 Q25 35 20 50" fill="#7C3AED"/>
+          <circle cx="15" cy="45" r="12" fill="#7C3AED"/>
+          <circle cx="105" cy="45" r="12" fill="#7C3AED"/>
+          <circle cx="15" cy="45" r="5" fill="#F472B6"/>
+          <circle cx="105" cy="45" r="5" fill="#F472B6"/>
+          <ellipse cx="45" cy="48" rx="8" ry="6" fill="#7C3AED"/>
+          <ellipse cx="75" cy="48" rx="8" ry="6" fill="#7C3AED"/>
+          <ellipse cx="30" cy="58" rx="10" ry="6" fill="#FCA5A5" opacity="0.7"/>
+          <ellipse cx="90" cy="58" rx="10" ry="6" fill="#FCA5A5" opacity="0.7"/>
+          <path d="M40 68 Q60 88 80 68" stroke="#1F2937" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <text x="95" y="25" font-size="24">🎉</text>
+        </svg>`,
+        sad: `<svg width="80" height="100" viewBox="0 0 120 150" class="drop-shadow-lg character-sad">
+          <ellipse cx="60" cy="130" rx="35" ry="20" fill="#DB2777"/>
+          <path d="M25 90 Q60 80 95 90 L90 130 Q60 140 30 130 Z" fill="#EC4899"/>
+          <circle cx="60" cy="50" r="40" fill="#FBBF24"/>
+          <path d="M20 50 Q15 20 40 15 Q60 5 80 15 Q105 20 100 50 Q95 35 60 30 Q25 35 20 50" fill="#7C3AED"/>
+          <circle cx="15" cy="45" r="12" fill="#7C3AED"/>
+          <circle cx="105" cy="45" r="12" fill="#7C3AED"/>
+          <circle cx="15" cy="45" r="5" fill="#F472B6"/>
+          <circle cx="105" cy="45" r="5" fill="#F472B6"/>
+          <ellipse cx="45" cy="50" rx="8" ry="10" fill="white"/>
+          <ellipse cx="75" cy="50" rx="8" ry="10" fill="white"/>
+          <circle cx="47" cy="54" r="5" fill="#7C3AED"/>
+          <circle cx="77" cy="54" r="5" fill="#7C3AED"/>
+          <ellipse cx="30" cy="60" rx="8" ry="5" fill="#FCA5A5" opacity="0.5"/>
+          <ellipse cx="90" cy="60" rx="8" ry="5" fill="#FCA5A5" opacity="0.5"/>
+          <path d="M45 78 Q60 65 75 78" stroke="#1F2937" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <text x="95" y="25" font-size="24">🤔</text>
+        </svg>`
+      }
+    };
+
+    // ==================== ACHIEVEMENTS ====================
+    const achievements = {
+      'first_win': { name: 'Langkah Pertama', icon: '🌟', desc: 'Selesaikan permainan pertama' },
+      'perfect': { name: 'Sempurna!', icon: '💯', desc: 'Jawab semua soal dengan benar' },
+      'no_hints': { name: 'Tanpa Bantuan', icon: '🧠', desc: 'Selesai tanpa menggunakan petunjuk' },
+      'speed_demon': { name: 'Kilat!', icon: '⚡', desc: 'Selesai dalam waktu kurang dari 2 menit' },
+      'math_master': { name: 'Master Matematika', icon: '📐', desc: 'Jawab 10 soal matematika dengan benar' },
+      'science_star': { name: 'Bintang Sains', icon: '🔬', desc: 'Jawab 10 soal IPA dengan benar' },
+      'social_sage': { name: 'Ahli Sosial', icon: '🌍', desc: 'Jawab 10 soal IPS dengan benar' },
+      'team_rifki_sinta': { name: 'Tim Rifki & Sinta', icon: '👫', desc: 'Selesaikan mode cerita' }
+    };
+
+    // ==================== SDK INITIALIZATION ====================
+    async function initSDKs() {
+      // Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = { ...defaultConfig, ...newConfig };
+            updateUI();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              {
+                get: () => cfg.primary_color || defaultConfig.primary_color,
+                set: (v) => window.elementSdk.setConfig({ primary_color: v })
+              },
+              {
+                get: () => cfg.secondary_color || defaultConfig.secondary_color,
+                set: (v) => window.elementSdk.setConfig({ secondary_color: v })
+              },
+              {
+                get: () => cfg.background_color || defaultConfig.background_color,
+                set: (v) => window.elementSdk.setConfig({ background_color: v })
+              },
+              {
+                get: () => cfg.text_color || defaultConfig.text_color,
+                set: (v) => window.elementSdk.setConfig({ text_color: v })
+              },
+              {
+                get: () => cfg.accent_color || defaultConfig.accent_color,
+                set: (v) => window.elementSdk.setConfig({ accent_color: v })
+              }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['game_title', cfg.game_title || defaultConfig.game_title],
+            ['welcome_message', cfg.welcome_message || defaultConfig.welcome_message]
+          ])
+        });
+      }
+
+      // Data SDK
+      if (window.dataSdk) {
+        const dataHandler = {
+          onDataChanged: (data) => {
+            playerData = data;
+            updateStatsDisplay();
+            updateAchievementsDisplay();
+          }
+        };
+        
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+    }
+
+    // ==================== UI UPDATES ====================
+    function updateUI() {
+      const title = document.getElementById('game-title-display');
+      const welcome = document.getElementById('welcome-message-display');
+      
+      if (title) title.textContent = config.game_title || defaultConfig.game_title;
+      if (welcome) welcome.textContent = config.welcome_message || defaultConfig.welcome_message;
+      
+      // Update colors
+      document.documentElement.style.setProperty('--primary', config.primary_color || defaultConfig.primary_color);
+      document.documentElement.style.setProperty('--secondary', config.secondary_color || defaultConfig.secondary_color);
+    }
+
+    function updateStatsDisplay() {
+      const statsPreview = document.getElementById('stats-preview');
+      if (!statsPreview || playerData.length === 0) return;
+      
+      const latest = playerData[playerData.length - 1];
+      const totalQuestions = latest.total_questions || 0;
+      const accuracy = totalQuestions > 0 ? Math.round(((latest.math_correct + latest.ipa_correct + latest.ips_correct) / totalQuestions) * 100) : 0;
+      
+      statsPreview.innerHTML = `
+        <p class="mb-2">📊 Total Skor: <span class="font-bold">${latest.total_score || 0}</span></p>
+        <p class="mb-2">🎯 Akurasi Terakhir: <span class="font-bold">${accuracy}%</span></p>
+        <p>📝 Total Soal Dijawab: <span class="font-bold">${totalQuestions}</span></p>
+      `;
+    }
+
+    function updateAchievementsDisplay() {
+      const achievementsList = document.getElementById('achievements-list');
+      if (!achievementsList || playerData.length === 0) return;
+      
+      const latest = playerData[playerData.length - 1];
+      const unlockedAchievements = latest.achievements ? latest.achievements.split(',').filter(a => a) : [];
+      
+      if (unlockedAchievements.length === 0) {
+        achievementsList.innerHTML = '<p>Belum ada pencapaian</p>';
+        return;
+      }
+      
+      achievementsList.innerHTML = unlockedAchievements.slice(-3).map(key => {
+        const achievement = achievements[key];
+        return achievement ? `<div class="flex items-center gap-2 bg-white/10 rounded-lg px-3 py-2">
+          <span class="text-xl">${achievement.icon}</span>
+          <span>${achievement.name}</span>
+        </div>` : '';
+      }).join('');
+    }
+
+    // ==================== GAME FUNCTIONS ====================
+    function selectSubject(subject) {
+      gameState.subject = subject;
+      document.querySelectorAll('.subj-btn').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-white');
+      });
+      document.getElementById(`subj-${subject}`).classList.add('ring-4', 'ring-white');
+    }
+
+    function startGame(mode) {
+      const playerName = document.getElementById('player-name').value.trim() || 'Pemain';
+      
+      gameState = {
+        mode: mode,
+        subject: gameState.subject,
+        currentQuestion: 0,
+        totalQuestions: 10,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        hintsLeft: 3,
+        mathCorrect: 0,
+        mathTotal: 0,
+        ipaCorrect: 0,
+        ipaTotal: 0,
+        ipsCorrect: 0,
+        ipsTotal: 0,
+        questions: [],
+        answered: false,
+        playerName: playerName,
+        startTime: Date.now()
+      };
+      
+      // Generate questions
+      gameState.questions = generateQuestions(mode, gameState.subject, gameState.totalQuestions);
+      
+      // Show game screen
+      document.getElementById('main-menu').classList.add('hidden');
+      document.getElementById('game-screen').classList.remove('hidden');
+      
+      // Update hints display
+      document.getElementById('hints-left').textContent = gameState.hintsLeft;
+      
+      loadQuestion();
+    }
+
+    function generateQuestions(mode, subject, count) {
+      let questions = [];
+      const subjects = subject === 'all' ? ['math', 'ipa', 'ips'] : [subject];
+      
+      subjects.forEach(subj => {
+        const bank = questionBank[subj];
+        if (mode === 'normal') {
+          questions = questions.concat(bank.normal.map(q => ({ ...q, subject: subj, mode: 'normal' })));
+        } else if (mode === 'story') {
+          questions = questions.concat(bank.story.map(q => ({ ...q, subject: subj, mode: 'story' })));
+        } else {
+          questions = questions.concat(
+            bank.normal.map(q => ({ ...q, subject: subj, mode: 'normal' })),
+            bank.story.map(q => ({ ...q, subject: subj, mode: 'story' }))
+          );
+        }
+      });
+      
+      // Shuffle and take required count
+      return shuffleArray(questions).slice(0, count);
+    }
+
+    function shuffleArray(array) {
+      const newArray = [...array];
+      for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+      }
+      return newArray;
+    }
+
+    function loadQuestion() {
+      gameState.answered = false;
+      const question = gameState.questions[gameState.currentQuestion];
+      
+      // Update background based on subject
+      updateBackground(question.subject);
+      
+      // Update progress
+      const progress = ((gameState.currentQuestion) / gameState.totalQuestions) * 100;
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('progress-text').textContent = `${gameState.currentQuestion + 1}/${gameState.totalQuestions}`;
+      document.getElementById('current-score').textContent = gameState.score;
+      
+      // Update question type badge
+      const badge = document.getElementById('question-type-badge');
+      const subjectNames = { math: 'Matematika', ipa: 'IPA', ips: 'IPS' };
+      const subjectColors = { math: 'bg-indigo-100 text-indigo-700', ipa: 'bg-green-100 text-green-700', ips: 'bg-pink-100 text-pink-700' };
+      badge.textContent = subjectNames[question.subject];
+      badge.className = `inline-block px-4 py-1 rounded-full text-sm font-bold mb-4 ${subjectColors[question.subject]}`;
+      
+      // Show story section if story mode
+      const storySection = document.getElementById('story-section');
+      if (question.mode === 'story') {
+        storySection.classList.remove('hidden');
+        
+        // Set character
+        const charDiv = document.getElementById('story-character');
+        if (question.character === 'both') {
+          charDiv.innerHTML = `
+            <div class="flex -space-x-4">
+              ${characters.rifki.normal}
+              ${characters.sinta.normal}
+            </div>
+          `;
+        } else {
+          charDiv.innerHTML = characters[question.character].normal;
+        }
+        
+        // Set dialog
+        document.getElementById('story-text').innerHTML = `
+          <p class="mb-2">${question.story}</p>
+          <p class="text-purple-600 font-semibold">${question.followUp}</p>
+        `;
+        
+        // Set question
+        document.getElementById('question-text').textContent = question.question;
+      } else {
+        storySection.classList.add('hidden');
+        document.getElementById('question-text').textContent = question.definition;
+      }
+      
+      // Generate answer options
+      const answersGrid = document.getElementById('answers-grid');
+      const options = shuffleArray(question.options);
+      const correctAnswer = question.mode === 'story' ? question.answer : question.term;
+      
+      answersGrid.innerHTML = options.map((option, index) => `
+        <button onclick="selectAnswer('${option}', '${correctAnswer}', this)" 
+          class="answer-btn btn-game card-flip bg-white hover:bg-gray-50 p-4 rounded-2xl text-lg font-semibold text-gray-700 shadow-lg border-2 border-transparent transition-all"
+          style="animation-delay: ${index * 0.1}s">
+          ${option}
+        </button>
+      `).join('');
+      
+      // Hide reaction section
+      document.getElementById('reaction-section').classList.add('hidden');
+    }
+
+    function updateBackground(subject) {
+      const gameBg = document.getElementById('game-bg');
+      const floatingIcons = document.getElementById('floating-icons');
+      
+      gameBg.className = 'absolute inset-0';
+      
+      const bgClasses = {
+        math: 'bg-math',
+        ipa: 'bg-ipa',
+        ips: 'bg-ips'
+      };
+      
+      const icons = {
+        math: ['📐', '🔢', '➕', '➖', '✖️', '➗', '📊', '📈'],
+        ipa: ['🔬', '🧬', '⚗️', '🌡️', '🔭', '🧪', '⚛️', '🦠'],
+        ips: ['🌍', '🗺️', '🏛️', '📜', '🌐', '🏙️', '🗽', '💹']
+      };
+      
+      gameBg.classList.add(bgClasses[subject]);
+      
+      // Create floating icons
+      floatingIcons.innerHTML = icons[subject].map((icon, i) => `
+        <div class="float-element absolute text-4xl opacity-30" 
+          style="top: ${Math.random() * 80}%; left: ${Math.random() * 90}%; animation-delay: ${i * 0.3}s">
+          ${icon}
+        </div>
+      `).join('');
+    }
+
+    function selectAnswer(selected, correct, button) {
+      if (gameState.answered) return;
+      gameState.answered = true;
+      
+      const question = gameState.questions[gameState.currentQuestion];
+      const isCorrect = selected === correct;
+      
+      // Update stats
+      if (question.subject === 'math') gameState.mathTotal++;
+      else if (question.subject === 'ipa') gameState.ipaTotal++;
+      else if (question.subject === 'ips') gameState.ipsTotal++;
+      
+      // Disable all buttons
+      document.querySelectorAll('.answer-btn').forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent.trim() === correct) {
+          btn.classList.add('bg-green-100', 'border-green-500', 'text-green-700');
+        }
+      });
+      
+      if (isCorrect) {
+        gameState.correct++;
+        gameState.score += 100;
+        
+        if (question.subject === 'math') gameState.mathCorrect++;
+        else if (question.subject === 'ipa') gameState.ipaCorrect++;
+        else if (question.subject === 'ips') gameState.ipsCorrect++;
+        
+        button.classList.add('card-correct', 'bg-green-100', 'border-green-500', 'text-green-700');
+        showReaction(true);
+      } else {
+        gameState.wrong++;
+        button.classList.add('card-wrong', 'bg-red-100', 'border-red-500', 'text-red-700');
+        showReaction(false);
+      }
+      
+      // Update score display
+      document.getElementById('current-score').textContent = gameState.score;
+      
+      // Next question after delay
+      setTimeout(() => {
+        gameState.currentQuestion++;
+        if (gameState.currentQuestion < gameState.totalQuestions) {
+          loadQuestion();
+        } else {
+          endGame();
+        }
+      }, 2000);
+    }
+
+    function showReaction(isCorrect) {
+      const reactionSection = document.getElementById('reaction-section');
+      const rifkiReaction = document.getElementById('rifki-reaction');
+      const sintaReaction = document.getElementById('sinta-reaction');
+      const reactionText = document.getElementById('reaction-text');
+      
+      reactionSection.classList.remove('hidden');
+      
+      if (isCorrect) {
+        rifkiReaction.innerHTML = characters.rifki.happy;
+        sintaReaction.innerHTML = characters.sinta.happy;
+        const messages = [
+          'Hebat! Jawaban yang tepat! 🎉',
+          'Kamu pintar sekali! ⭐',
+          'Benar! Lanjutkan! 🚀',
+          'Sempurna! 💯',
+          'Rifki & Sinta bangga padamu! 👏'
+        ];
+        reactionText.textContent = messages[Math.floor(Math.random() * messages.length)];
+        reactionText.className = 'text-lg font-bold text-green-600';
+        
+        // Add confetti
+        createConfetti();
+      } else {
+        rifkiReaction.innerHTML = characters.rifki.sad;
+        sintaReaction.innerHTML = characters.sinta.sad;
+        const messages = [
+          'Tidak apa-apa, coba lagi! 💪',
+          'Hampir benar! 🤔',
+          'Belajar dari kesalahan ya! 📚',
+          'Semangat! Masih ada soal lain! 🌟'
+        ];
+        reactionText.textContent = messages[Math.floor(Math.random() * messages.length)];
+        reactionText.className = 'text-lg font-bold text-orange-600';
+      }
+    }
+
+    function useHint() {
+      if (gameState.hintsLeft <= 0 || gameState.answered) return;
+      
+      gameState.hintsLeft--;
+      document.getElementById('hints-left').textContent = gameState.hintsLeft;
+      
+      const question = gameState.questions[gameState.currentQuestion];
+      const correctAnswer = question.mode === 'story' ? question.answer : question.term;
+      
+      // Remove one wrong answer
+      const wrongButtons = Array.from(document.querySelectorAll('.answer-btn'))
+        .filter(btn => btn.textContent.trim() !== correctAnswer && !btn.disabled);
+      
+      if (wrongButtons.length > 0) {
+        const toRemove = wrongButtons[Math.floor(Math.random() * wrongButtons.length)];
+        toRemove.classList.add('opacity-30');
+        toRemove.disabled = true;
+      }
+      
+      // Show hint dialog
+      const storySection = document.getElementById('story-section');
+      if (!storySection.classList.contains('hidden')) {
+        const hints = [
+          { char: 'rifki', text: 'Coba pikirkan definisinya secara logis... 🤔' },
+          { char: 'sinta', text: 'Perhatikan kata kunci di ceritanya ya! 📝' }
+        ];
+        const hint = hints[Math.floor(Math.random() * hints.length)];
+        document.getElementById('story-character').innerHTML = characters[hint.char].normal;
+        document.getElementById('story-text').innerHTML = `<p class="text-yellow-600 font-semibold">💡 ${hint.text}</p>`;
+      }
+    }
+
+    function createConfetti() {
+      const container = document.getElementById('confetti-container') || document.getElementById('game-screen');
+      const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD', '#98D8C8'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+        confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+        container.appendChild(confetti);
+        
+        setTimeout(() => confetti.remove(), 3000);
+      }
+    }
+
+    async function endGame() {
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+      
+      const accuracy = Math.round((gameState.correct / gameState.totalQuestions) * 100);
+      const timeSpent = Math.round((Date.now() - gameState.startTime) / 1000);
+      
+      // Update result display
+      document.getElementById('final-score').textContent = gameState.score;
+      document.getElementById('stat-correct').textContent = gameState.correct;
+      document.getElementById('stat-wrong').textContent = gameState.wrong;
+      document.getElementById('stat-accuracy').textContent = accuracy + '%';
+      document.getElementById('stat-math').textContent = `${gameState.mathCorrect}/${gameState.mathTotal}`;
+      document.getElementById('stat-ipa').textContent = `${gameState.ipaCorrect}/${gameState.ipaTotal}`;
+      document.getElementById('stat-ips').textContent = `${gameState.ipsCorrect}/${gameState.ipsTotal}`;
+      
+      // Set title based on performance
+      const resultTitle = document.getElementById('result-title');
+      if (accuracy === 100) {
+        resultTitle.textContent = 'SEMPURNA! 🏆';
+      } else if (accuracy >= 80) {
+        resultTitle.textContent = 'Luar Biasa! 🌟';
+      } else if (accuracy >= 60) {
+        resultTitle.textContent = 'Bagus! 👍';
+      } else {
+        resultTitle.textContent = 'Terus Berlatih! 💪';
+      }
+      
+      // Show stars
+      const starsContainer = document.getElementById('stars-container');
+      const starCount = accuracy >= 90 ? 3 : accuracy >= 70 ? 2 : accuracy >= 50 ? 1 : 0;
+      starsContainer.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const star = document.createElement('span');
+        star.className = 'text-5xl star';
+        star.textContent = i < starCount ? '⭐' : '☆';
+        star.style.opacity = i < starCount ? '1' : '0.3';
+        if (i < starCount) {
+          setTimeout(() => star.classList.add('active'), i * 300);
+        }
+        starsContainer.appendChild(star);
+      }
+      
+      // Show characters
+      document.getElementById('result-rifki').innerHTML = accuracy >= 50 ? characters.rifki.happy : characters.rifki.sad;
+      document.getElementById('result-sinta').innerHTML = accuracy >= 50 ? characters.sinta.happy : characters.sinta.sad;
+      
+      // Check achievements
+      const newAchievements = [];
+      const existingAchievements = playerData.length > 0 && playerData[playerData.length - 1].achievements 
+        ? playerData[playerData.length - 1].achievements.split(',') 
+        : [];
+      
+      if (!existingAchievements.includes('first_win')) newAchievements.push('first_win');
+      if (accuracy === 100 && !existingAchievements.includes('perfect')) newAchievements.push('perfect');
+      if (gameState.hintsLeft === 3 && !existingAchievements.includes('no_hints')) newAchievements.push('no_hints');
+      if (timeSpent < 120 && !existingAchievements.includes('speed_demon')) newAchievements.push('speed_demon');
+      if (gameState.mode === 'story' && !existingAchievements.includes('team_rifki_sinta')) newAchievements.push('team_rifki_sinta');
+      
+      // Show new achievement
+      if (newAchievements.length > 0) {
+        const achievementDiv = document.getElementById('new-achievement');
+        const achievementName = document.getElementById('achievement-name');
+        achievementDiv.classList.remove('hidden');
+        achievementName.textContent = achievements[newAchievements[0]].icon + ' ' + achievements[newAchievements[0]].name;
+      }
+      
+      // Create confetti for good scores
+      if (accuracy >= 70) {
+        createConfetti();
+      }
+      
+      // Save to Data SDK
+      if (window.dataSdk && playerData.length < 999) {
+        const allAchievements = [...new Set([...existingAchievements, ...newAchievements])].filter(a => a).join(',');
+        
+        const result = await window.dataSdk.create({
+          player_name: gameState.playerName,
+          total_score: gameState.score,
+          math_correct: gameState.mathCorrect,
+          ipa_correct: gameState.ipaCorrect,
+          ips_correct: gameState.ipsCorrect,
+          total_questions: gameState.totalQuestions,
+          achievements: allAchievements,
+          created_at: new Date().toISOString()
+        });
+        
+        if (!result.isOk) {
+          console.error('Failed to save game data');
+        }
+      }
+    }
+
+    function playAgain() {
+      document.getElementById('result-screen').classList.add('hidden');
+      startGame(gameState.mode);
+    }
+
+    function backToMenu() {
+      document.getElementById('game-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('main-menu').classList.remove('hidden');
+    }
+
+    // ==================== INITIALIZATION ====================
+    async function init() {
+      await initSDKs();
+      
+      // Hide loading screen
+      setTimeout(() => {
+        document.getElementById('loading-screen').classList.add('hidden');
+        document.getElementById('main-menu').classList.remove('hidden');
+        updateUI();
+      }, 1500);
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c1e4b912392135a',t:'MTc2OTA3Njk4MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
